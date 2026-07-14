@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WEILAN · 品牌创意与空间视觉</title>
+<style>
+:root{--bg:#f8f6f1;--card-bg:rgba(255,255,255,.72);--gold:#b8943a;--dark:#1a1a1a;--text:#2d2d2d;--dim:#7a7a7a;--accent:#d4a853;--glass:rgba(255,255,255,.55);--border:rgba(184,148,58,.18)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei","Noto Serif SC",serif;overflow-x:hidden;line-height:1.7}
+
+/* 弥散光背景 */
+.bg-glow{position:fixed;pointer-events:none;z-index:0}
+.bg-glow::before,.bg-glow::after{content:'';position:fixed;border-radius:50%;filter:blur(180px);opacity:.35}
+.bg-glow::before{width:700px;height:700px;background:radial-gradient(circle,rgba(212,168,83,.22),transparent);top:-200px;right:-150px}
+.bg-glow::after{width:500px;height:500px;background:radial-gradient(circle,rgba(130,140,160,.16),transparent);bottom:-150px;left:-100px}
+
+/* 导航 */
+nav{position:fixed;top:0;width:100%;z-index:100;padding:20px 40px;display:flex;justify-content:space-between;align-items:center;transition:background .4s}
+nav.scrolled{background:rgba(248,246,241,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(184,148,58,.12)}
+.nav-logo{font-size:20px;font-weight:700;letter-spacing:4px;color:var(--dark)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{text-decoration:none;color:var(--dark);font-size:13px;letter-spacing:2px;font-weight:500;transition:color .3s}
+.nav-links a:hover{color:var(--gold)}
+
+/* Hero */
+.hero{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;padding:0 10%;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;width:100%}
+.hero-left .kicker{font-size:11px;letter-spacing:6px;color:var(--gold);text-transform:uppercase;margin-bottom:24px}
+.hero-left h1{font-size:clamp(52px,7vw,96px);font-weight:300;line-height:1.05;letter-spacing:-1px;margin-bottom:8px}
+.hero-left h1 em{font-style:normal;font-weight:700;color:var(--gold)}
+.hero-left .lede{font-size:17px;color:var(--dim);max-width:420px;margin-top:28px;line-height:1.8}
+.hero-right{position:relative}
+.hero-card{background:var(--glass);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid var(--border);border-radius:20px;padding:48px 40px;position:relative}
+.hero-card .stat-row{display:flex;gap:40px;margin-top:24px}
+.hero-card .stat h3{font-size:36px;font-weight:300;color:var(--dark)}
+.hero-card .stat p{font-size:12px;color:var(--dim);letter-spacing:2px;margin-top:4px}
+.hero-card .accent-line{width:48px;height:2px;background:var(--gold);margin-bottom:24px}
+
+/* Section */
+.section{position:relative;z-index:1;padding:120px 10%}
+.section-label{font-size:10px;letter-spacing:5px;color:var(--gold);text-transform:uppercase;margin-bottom:16px}
+.section-title{font-size:clamp(32px,4vw,48px);font-weight:300;letter-spacing:-.5px;margin-bottom:60px;max-width:600px}
+.section-title strong{font-weight:700}
+
+/* 服务卡片 - 本托网格 */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;grid-auto-rows:minmax(180px,auto)}
+.bento-item{background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:16px;padding:32px;transition:all .4s;position:relative;overflow:hidden}
+.bento-item:hover{transform:translateY(-4px);border-color:rgba(184,148,58,.35);box-shadow:0 24px 64px rgba(0,0,0,.06)}
+.bento-item .icon{font-size:28px;margin-bottom:16px}
+.bento-item h4{font-size:18px;font-weight:600;margin-bottom:8px}
+.bento-item p{font-size:13px;color:var(--dim);line-height:1.7}
+.bento-item.col-4{grid-column:span 4}
+.bento-item.col-6{grid-column:span 6}
+.bento-item.col-3{grid-column:span 3}
+.bento-item.col-8{grid-column:span 8}
+.bento-item.featured{background:linear-gradient(135deg,rgba(184,148,58,.08),rgba(184,148,58,.02));border-color:rgba(184,148,58,.28)}
+
+/* 案例 - 横向滚动 */
+.showcase-wrap{overflow:hidden;margin:0 -10%;padding:0 10%}
+.showcase{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:20px;-webkit-overflow-scrolling:touch}
+.showcase::-webkit-scrollbar{height:4px}
+.showcase::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+.showcase-item{flex:0 0 380px;scroll-snap-align:start;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.showcase-img{height:240px;background:linear-gradient(135deg,rgba(184,148,58,.15),rgba(180,160,130,.08),rgba(140,150,170,.1));display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--dim);letter-spacing:3px}
+.showcase-info{padding:24px}
+.showcase-info h5{font-size:16px;font-weight:600;margin-bottom:6px}
+.showcase-info span{font-size:12px;color:var(--gold);letter-spacing:2px}
+
+/* 流程 */
+.flow{display:flex;gap:0;justify-content:space-between;position:relative}
+.flow::before{content:'';position:absolute;top:28px;left:6%;right:6%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.flow-step{text-align:center;flex:1;position:relative;z-index:1}
+.flow-num{width:56px;height:56px;border-radius:50%;background:var(--bg);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:20px;font-weight:300;color:var(--gold)}
+.flow-step h5{font-size:15px;font-weight:600;margin-bottom:6px}
+.flow-step p{font-size:12px;color:var(--dim)}
+
+/* 联系 */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.contact-info h3{font-size:32px;font-weight:300;margin-bottom:20px}
+.contact-info p{color:var(--dim);margin-bottom:8px;font-size:15px}
+.contact-card{background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:16px;padding:40px}
+.contact-card .row{display:flex;gap:24px;margin-bottom:20px}
+.contact-card .field{flex:1}
+.contact-card label{font-size:11px;letter-spacing:2px;color:var(--gold);display:block;margin-bottom:4px}
+.contact-card .val{font-size:15px;font-weight:500}
+
+footer{text-align:center;padding:60px 10%;font-size:12px;color:var(--dim);letter-spacing:3px;border-top:1px solid rgba(0,0,0,.06)}
+
+/* Animations */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .8s,transform .8s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:768px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hero{padding:100px 6% 60px}
+  .section{padding:80px 6%}
+  .bento{grid-template-columns:repeat(4,1fr)}
+  .bento-item.col-4,.bento-item.col-6,.bento-item.col-3,.bento-item.col-8{grid-column:span 4}
+  .flow{flex-direction:column;gap:32px}
+  .flow::before{display:none}
+  .contact-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<nav id="nav">
+  <div class="nav-logo">WEILAN</div>
+  <ul class="nav-links">
+    <li><a href="#services">服务</a></li>
+    <li><a href="#works">案例</a></li>
+    <li><a href="#process">流程</a></li>
+    <li><a href="#contact">联系</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-left reveal">
+      <p class="kicker">Ningxia Weilan · Brand &amp; Space</p>
+      <h1>让品牌<em>被看见</em><br>让空间<em>会说话</em></h1>
+      <p class="lede">从一张设计稿到一座舞台，从一面道旗到整场会展——我们提供品牌视觉与空间体验的全链路落地服务。</p>
+    </div>
+    <div class="hero-right reveal">
+      <div class="hero-card">
+        <div class="accent-line"></div>
+        <p style="font-size:14px;color:var(--dim);letter-spacing:1px">SINCE 2020 · 服务超过</p>
+        <div class="stat-row">
+          <div class="stat"><h3>200+</h3><p>品牌客户</p></div>
+          <div class="stat"><h3>500+</h3><p>落地项目</p></div>
+          <div class="stat"><h3>6</h3><p>大业务板块</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 服务 -->
+<section class="section" id="services">
+  <p class="section-label reveal">What We Do</p>
+  <h2 class="section-title reveal">六大业务板块，<strong>一站式</strong>品牌视觉落地</h2>
+  <div class="bento reveal">
+    <div class="bento-item col-4 featured">
+      <div class="icon">&#9678;</div>
+      <h4>品牌视觉设计</h4>
+      <p>LOGO / VI体系 / 画册 / 包装 / 海报 / 品牌全案策略</p>
+    </div>
+    <div class="bento-item col-4">
+      <div class="icon">&#9724;</div>
+      <h4>制作与安装</h4>
+      <p>标识标牌 / 发光字 / 精神堡垒 / 党建文化墙 / 工地围挡</p>
+    </div>
+    <div class="bento-item col-4">
+      <div class="icon">&#9670;</div>
+      <h4>会展搭建</h4>
+      <p>展会布展 / 特装展位 / 开幕式 / 发布会 / 年会庆典</p>
+    </div>
+    <div class="bento-item col-6">
+      <div class="icon">&#9711;</div>
+      <h4>舞台声光电</h4>
+      <p>舞台桁架搭建 / LED大屏 / 专业灯光音响 / 线阵系统 / 控台编程</p>
+    </div>
+    <div class="bento-item col-3">
+      <div class="icon">&#9650;</div>
+      <h4>户外物料</h4>
+      <p>道旗 / 龙门架 / 高炮广告 / 横幅条幅 / 车贴车身广告</p>
+    </div>
+    <div class="bento-item col-3">
+      <div class="icon">&#9632;</div>
+      <h4>空间美陈</h4>
+      <p>商业美陈 / 主题街区 / 快闪店 / 橱窗设计 / 节庆装置</p>
+    </div>
+  </div>
+</section>
+
+<!-- 案例 -->
+<section class="section" id="works">
+  <p class="section-label reveal">Selected Works</p>
+  <h2 class="section-title reveal">精选<strong>案例</strong>，每一个都是作品</h2>
+  <div class="showcase-wrap reveal">
+    <div class="showcase">
+      <div class="showcase-item"><div class="showcase-img">品牌视觉设计</div><div class="showcase-info"><span>Brand</span><h5>宁夏微澜品牌全案</h5></div></div>
+      <div class="showcase-item"><div class="showcase-img">会展搭建</div><div class="showcase-info"><span>Exhibition</span><h5>中卫枸杞博览会特装展位</h5></div></div>
+      <div class="showcase-item"><div class="showcase-img">舞台声光电</div><div class="showcase-info"><span>Stage</span><h5>沙漠音乐节主舞台搭建</h5></div></div>
+      <div class="showcase-item"><div class="showcase-img">户外物料</div><div class="showcase-info"><span>Outdoor</span><h5>城市主干道道旗工程</h5></div></div>
+      <div class="showcase-item"><div class="showcase-img">空间美陈</div><div class="showcase-info"><span>Installation</span><h5>商场新春主题美陈装置</h5></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 流程 -->
+<section class="section" id="process">
+  <p class="section-label reveal">How We Work</p>
+  <h2 class="section-title reveal">从<strong>创意</strong>到<strong>落地</strong>，全程可控</h2>
+  <div class="flow reveal">
+    <div class="flow-step"><div class="flow-num">01</div><h5>需求沟通</h5><p>深度了解品牌<br>与落地场景</p></div>
+    <div class="flow-step"><div class="flow-num">02</div><h5>创意提案</h5><p>多方案比选<br>效果图预览</p></div>
+    <div class="flow-step"><div class="flow-num">03</div><h5>深化设计</h5><p>施工图 / 结构<br>物料清单确认</p></div>
+    <div class="flow-step"><div class="flow-num">04</div><h5>制作生产</h5><p>自有工厂制作<br>品质全程把控</p></div>
+    <div class="flow-step"><div class="flow-num">05</div><h5>现场落地</h5><p>专业团队安装<br>完美交付验收</p></div>
+  </div>
+</section>
+
+<!-- 联系 -->
+<section class="section" id="contact">
+  <div class="contact-grid reveal">
+    <div class="contact-info">
+      <p class="section-label">Contact</p>
+      <h3>开始一个<strong>项目</strong>，<br>或者只是聊聊想法</h3>
+      <p>无论是一场会展、一套VI，还是一面文化墙——我们都在宁夏，随时出发。</p>
+    </div>
+    <div class="contact-card">
+      <div class="row">
+        <div class="field"><label>公司</label><div class="val">宁夏微澜广告传媒有限公司</div></div>
+        <div class="field"><label>地址</label><div class="val">宁夏 · 中卫</div></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>电话</label><div class="val">180-9556-2492</div></div>
+        <div class="field"><label>邮箱</label><div class="val">weilan@example.com</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>&copy; 2026 WEILAN · 品牌创意与空间视觉</footer>
+
+<script>
+// 导航滚动效果
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>60));
+
+// 滚动渐入动画
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
